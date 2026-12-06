@@ -1,0 +1,22 @@
+# Environment and secret configuration
+.env
+.env.*
+!.env.example
+js/config.local.js
+
+# macOS system files
+.DS_Store
+**/.DS_Store
+
+# Dependencies
+node_modules/
+
+# Local scratch, temporary, and debug files
+scratch/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+.vercel/
