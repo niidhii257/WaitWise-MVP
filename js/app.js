@@ -538,9 +538,22 @@
   /**
    * App Initialization
    */
-  function init() {
-    renderHomeClinics();
+
+async function init() {
     initEventListeners();
+
+    try {
+      const clinics = await window.SevaMedsClinicData.fetchClinics();
+
+      if (Array.isArray(clinics) && clinics.length > 0) {
+        state.clinics = clinics;
+        console.log("SevaMeds clinics loaded:", clinics.length);
+      }
+    } catch (error) {
+      console.error("Could not load Supabase clinics:", error);
+    }
+
+    renderHomeClinics();
     handleUrlParams();
   }
 

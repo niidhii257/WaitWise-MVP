@@ -6,7 +6,7 @@
 
 :root {
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  
+
   /* Color Palette strictly matching Figma Wireframes */
   --bg-app: #ffffff;
   --bg-body-desktop: #f4f5f7;
@@ -17,16 +17,16 @@
   --bg-button-primary-hover: #d3d3d3;
   --bg-button-secondary: #ffffff;
   --bg-button-secondary-hover: #f7f7f7;
-  
+
   --text-main: #111111;
   --text-secondary: #555555;
   --text-muted: #737373;
-  
+
   --border-light: #e5e5e5;
   --border-card: #cccccc;
   --border-button-primary: #d0d0d0;
   --border-button-secondary: #999999;
-  
+
   /* Demonstration Badge */
   --demo-badge-bg: #fff9e6;
   --demo-badge-border: #f0d588;
@@ -35,13 +35,16 @@
   --radius-box: 2px;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   min-height: 100%;
   background-color: var(--bg-app);
@@ -76,6 +79,7 @@ body {
     background-color: var(--bg-body-desktop);
     padding: 24px 16px;
   }
+
   .app-container {
     min-height: 800px;
     border-radius: 6px;
@@ -291,7 +295,8 @@ body {
   transition: background-color 0.15s, border-color 0.15s;
 }
 
-.locality-chip:hover, .locality-chip.active {
+.locality-chip:hover,
+.locality-chip.active {
   background-color: #e2e2e2;
   border-color: #999999;
   color: #111111;
@@ -320,7 +325,8 @@ body {
   color: var(--text-main);
 }
 
-.btn-primary:hover, .btn-primary:active {
+.btn-primary:hover,
+.btn-primary:active {
   background-color: var(--bg-button-primary-hover);
 }
 
@@ -330,7 +336,8 @@ body {
   color: var(--text-main);
 }
 
-.btn-secondary:hover, .btn-secondary:active {
+.btn-secondary:hover,
+.btn-secondary:active {
   background-color: var(--bg-button-secondary-hover);
 }
 
@@ -557,4 +564,385 @@ body {
   justify-content: center;
   gap: 6px;
   margin-bottom: 16px;
+}
+
+/* =========================================
+   SEVAMEDS — MODERN DESIGN UPGRADE
+   ========================================= */
+
+:root {
+  --bg-app: #f7faf9;
+  --bg-body-desktop: #edf4f2;
+  --bg-card: #ffffff;
+  --bg-gray-box: #eff7f5;
+  --bg-input: #f5f9f8;
+  --bg-button-primary: #087f70;
+  --bg-button-primary-hover: #066b5f;
+  --bg-button-secondary: #ffffff;
+  --bg-button-secondary-hover: #eff8f6;
+
+  --text-main: #173b38;
+  --text-secondary: #617875;
+  --text-muted: #829591;
+
+  --border-light: #e3eeeb;
+  --border-card: #e0ebe8;
+  --border-button-primary: #087f70;
+  --border-button-secondary: #cbded9;
+
+  --demo-badge-bg: #fff6df;
+  --demo-badge-border: #f0dfac;
+  --demo-badge-text: #876018;
+
+  --radius-box: 16px;
+}
+
+/* Overall layout */
+html,
+body {
+  background: var(--bg-body-desktop);
+  color: var(--text-main);
+}
+
+body {
+  padding: 0;
+}
+
+.app-container {
+  max-width: 1100px;
+  min-height: 100vh;
+  background: var(--bg-app);
+  box-shadow: 0 12px 50px rgba(24, 65, 57, 0.07);
+}
+
+/* Header */
+.app-header {
+  height: 76px;
+  padding: 0 34px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border-light);
+  backdrop-filter: blur(12px);
+}
+
+.brand-logo {
+  color: #087f70;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  transition: opacity .2s ease;
+}
+
+.brand-logo:hover {
+  opacity: .75;
+}
+
+/* Demo notice */
+.demo-banner {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+
+/* Screen spacing */
+.screen {
+  padding: 42px clamp(20px, 5vw, 64px) 48px;
+  animation: screenEnter .4s ease both;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typography */
+.screen-title {
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  color: #173b38;
+}
+
+.screen-subtitle {
+  font-size: 15px;
+  color: #617875;
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+.section-header-row {
+  margin-top: 30px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 21px;
+  letter-spacing: -.4px;
+}
+
+.sub-heading {
+  font-size: 21px;
+}
+
+/* Search */
+.search-form {
+  max-width: 700px;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  min-height: 54px;
+  padding: 14px 42px 14px 17px;
+  border: 1px solid #dce9e5;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(30, 75, 65, .04);
+  transition: border .2s ease, box-shadow .2s ease;
+}
+
+.search-input:focus {
+  border-color: #0b9682;
+  box-shadow: 0 0 0 4px rgba(8, 127, 112, .10);
+}
+
+.search-input::placeholder {
+  color: #93a6a1;
+}
+
+/* Locality chips */
+.quick-locality-chips {
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.locality-chip {
+  padding: 7px 13px;
+  border-radius: 30px;
+  border: 1px solid #dce9e5;
+  background: #fff;
+  color: #41615c;
+  font-size: 12px;
+  transition: all .2s ease;
+}
+
+.locality-chip:hover,
+.locality-chip.active {
+  color: #087f70;
+  background: #e5f5f0;
+  border-color: #a6d8ca;
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.btn {
+  min-height: 46px;
+  border-radius: 11px;
+  font-weight: 650;
+  transition: transform .2s ease, box-shadow .2s ease,
+    background .2s ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background: #087f70;
+  border-color: #087f70;
+  box-shadow: 0 4px 12px rgba(8, 127, 112, .16);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+  color: #fff;
+  background: #066b5f;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(8, 127, 112, .2);
+}
+
+.btn-secondary {
+  border-color: #cbded9;
+  color: #28635a;
+  background: #fff;
+}
+
+.btn-secondary:hover,
+.btn-secondary:active {
+  background: #eff8f6;
+}
+
+/* Clinic cards */
+.clinic-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.clinic-card {
+  padding: 21px;
+  border: 1px solid #e0ebe8;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(24, 65, 57, .045);
+  transition: transform .22s ease, box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+.clinic-card.clickable:hover,
+.clinic-card:hover {
+  background: #fff;
+  border-color: #9bcfc1;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(24, 65, 57, .09);
+}
+
+.clinic-card:focus-visible,
+.btn:focus-visible,
+.locality-chip:focus-visible {
+  outline: 3px solid rgba(8, 127, 112, .3);
+  outline-offset: 3px;
+}
+
+.clinic-card-title {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #173b38;
+}
+
+.clinic-card-address {
+  color: #718580;
+  line-height: 1.6;
+}
+
+.locality-badge {
+  border: none;
+  border-radius: 30px;
+  padding: 5px 10px;
+  background: #e8f5f1;
+  color: #087f70;
+  font-size: 11px;
+}
+
+.demo-tag-subtle {
+  border-radius: 30px;
+  padding: 4px 9px;
+}
+
+/* Waiting time */
+.clinic-card-wait-section {
+  padding-top: 13px;
+  border-top: 1px solid #edf2f0;
+}
+
+.wait-label {
+  color: #718580;
+  font-size: 12px;
+}
+
+.wait-time-value {
+  color: #087f70;
+  font-size: 27px;
+  letter-spacing: -.8px;
+}
+
+.waiting-status-box {
+  padding: 25px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e8f6f1, #f6fbf9);
+  border: 1px solid #d5eae2;
+}
+
+.waiting-status-box .wait-large-time {
+  color: #087f70;
+  font-size: 42px;
+}
+
+/* Detail sections */
+.details-section {
+  padding: 15px 0;
+  border-bottom: 1px solid #eaf0ee;
+}
+
+.details-section .detail-label {
+  color: #244a44;
+  font-size: 14px;
+}
+
+.details-section .detail-value {
+  color: #718580;
+  line-height: 1.65;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 35px 20px;
+  border: 1px dashed #c8ddd6;
+  border-radius: 17px;
+  background: #f4faf7;
+}
+
+/* Refresh action */
+.btn-refresh-pill {
+  color: #087f70;
+  text-decoration: none;
+}
+
+.btn-refresh-pill:hover {
+  color: #055b50;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  body {
+    padding: 0;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border: none;
+  }
+
+  .app-header {
+    height: 65px;
+    padding: 0 20px;
+  }
+
+  .screen {
+    padding: 28px 19px 35px;
+  }
+
+  .clinic-list {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .section-title {
+    font-size: 19px;
+  }
+
+  .clinic-card {
+    padding: 18px;
+  }
+
+  .screen-title {
+    font-size: 29px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

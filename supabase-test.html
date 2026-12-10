@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SevaMeds - Isolated Supabase Connection Test</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .test-wrapper {
+      padding: 22px 18px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .status-card {
+      border-radius: 4px;
+      padding: 14px 16px;
+      border: 1px solid #dcdcdc;
+      background-color: #f8f9fa;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .status-card.status-ok {
+      background-color: #eef9f1;
+      border-color: #9dd6ad;
+      color: #155724;
+    }
+
+    .status-card.status-warn {
+      background-color: #fff9e6;
+      border-color: #f0d588;
+      color: #7a5200;
+    }
+
+    .status-card.status-error {
+      background-color: #fdf1f1;
+      border-color: #e6a8a8;
+      color: #842029;
+    }
+
+    .status-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .meta-row {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      word-break: break-all;
+      margin-top: 6px;
+    }
+
+    .results-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .code-block {
+      background-color: #f4f4f4;
+      border: 1px solid #dcdcdc;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: #222222;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container" role="main">
+    <header class="app-header">
+      <span class="brand-logo">SevaMeds</span>
+    </header>
+
+    <aside class="demo-banner" aria-label="Test Page Notice">
+      <span class="tag">Isolated Test</span>
+      <span>Read-only SELECT test against Supabase clinics table</span>
+    </aside>
+
+    <section class="test-wrapper">
+      <div>
+        <h1 class="screen-title" style="font-size: 22px;">Supabase Connection Test</h1>
+        <p class="screen-subtitle" style="margin-bottom: 0;">
+          Verifies your local browser configuration and performs a read-only <code>SELECT</code> query on <code>clinics</code>.
+        </p>
+      </div>
+
+      <div id="config-status-box" class="status-card">
+        <div class="status-title">Checking configuration...</div>
+      </div>
+
+      <button type="button" id="btn-run-test" class="btn btn-primary">
+        Run SELECT Query on clinics
+      </button>
+
+      <div id="query-status-box" class="status-card" style="display: none;"></div>
+
+      <div id="clinics-output" class="results-preview"></div>
+    </section>
+  </main>
+
+  <!-- 1. Official Supabase JS v2 Browser Library (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2. Local Git-Ignored Configuration -->
+  <script src="js/config.local.js" onerror="window.__CONFIG_LOAD_ERROR__ = true;"></script>
+
+  <!-- 3. Isolated Supabase Client Wrapper -->
+  <script src="js/supabaseClient.js"></script>
+
+  <!-- 4. Read-Only SELECT Test Runner -->
+  <script>
+    (function () {
+      "use strict";
+
+      var configBox = document.getElementById("config-status-box");
+      var queryBox = document.getElementById("query-status-box");
+      var clinicsOutput = document.getElementById("clinics-output");
+      var runButton = document.getElementById("btn-run-test");
+
+      function setBoxState(box, variant, title, message, meta) {
+        box.style.display = "block";
+        box.className = "status-card " + variant;
+        box.innerHTML = "";
+
+        var titleEl = document.createElement("div");
+        titleEl.className = "status-title";
+        titleEl.textContent = title;
+        box.appendChild(titleEl);
+
+        if (message) {
+          var msgEl = document.createElement("div");
+          msgEl.textContent = message;
+          box.appendChild(msgEl);
+        }
+
+        if (meta) {
+          var metaEl = document.createElement("div");
+          metaEl.className = "meta-row";
+          metaEl.textContent = meta;
+          box.appendChild(metaEl);
+        }
+      }
+
+      function renderClinics(rows) {
+        clinicsOutput.innerHTML = "";
+
+        if (!rows || rows.length === 0) {
+          return;
+        }
+
+        rows.forEach(function (clinic) {
+          var card = document.createElement("div");
+          card.className = "clinic-card";
+
+          var meta = document.createElement("div");
+          meta.className = "card-top-meta";
+
+          var localityBadge = document.createElement("span");
+          localityBadge.className = "locality-badge";
+          localityBadge.textContent = clinic.locality || "Locality N/A";
+          meta.appendChild(localityBadge);
+
+          if (clinic.is_demo === true) {
+            var demoTag = document.createElement("span");
+            demoTag.className = "demo-tag-subtle";
+            demoTag.textContent = "Sample Data";
+            meta.appendChild(demoTag);
+          }
+
+          var header = document.createElement("div");
+          header.className = "clinic-card-header";
+          header.style.marginBottom = "0";
+
+          var title = document.createElement("h3");
+          title.className = "clinic-card-title";
+          title.textContent = clinic.name || "(Unnamed clinic)";
+
+          var addr = document.createElement("p");
+          addr.className = "clinic-card-address";
+          addr.textContent = clinic.address || "No address provided";
+
+          header.appendChild(title);
+          header.appendChild(addr);
+
+          card.appendChild(meta);
+          card.appendChild(header);
+          clinicsOutput.appendChild(card);
+        });
+      }
+
+      async function runSelectTest() {
+        clinicsOutput.innerHTML = "";
+
+        if (window.__CONFIG_LOAD_ERROR__) {
+          setBoxState(
+            configBox,
+            "status-warn",
+            "Missing js/config.local.js",
+            "The file js/config.local.js could not be loaded. Copy js/config.example.js to js/config.local.js and add your SUPABASE_URL and public SUPABASE_ANON_KEY."
+          );
+          queryBox.style.display = "none";
+          return;
+        }
+
+        if (!window.SevaMedsSupabase) {
+          setBoxState(
+            configBox,
+            "status-error",
+            "Client Wrapper Error",
+            "js/supabaseClient.js did not initialize properly."
+          );
+          return;
+        }
+
+        var status = window.SevaMedsSupabase.getConfigStatus();
+        if (!status.configured) {
+          setBoxState(
+            configBox,
+            "status-warn",
+            "Configuration Required",
+            status.reason
+          );
+          queryBox.style.display = "none";
+          return;
+        }
+
+        setBoxState(
+          configBox,
+          "status-ok",
+          "Configuration Loaded",
+          "Supabase JS v2 client initialized using public anon key.",
+          "Project URL: " + status.url
+        );
+
+        var result = window.SevaMedsSupabase.getClient();
+        if (result.error || !result.client) {
+          setBoxState(
+            queryBox,
+            "status-error",
+            "Client Initialization Failed",
+            result.error ? result.error.message : "Unknown error creating client."
+          );
+          return;
+        }
+
+        setBoxState(
+          queryBox,
+          "",
+          "Running Query...",
+          "Executing read-only SELECT * FROM clinics LIMIT 20..."
+        );
+
+        try {
+          var response = await result.client
+            .from("clinics")
+            .select("*")
+            .limit(20);
+
+          if (response.error) {
+            setBoxState(
+              queryBox,
+              "status-error",
+              "Supabase Query Error",
+              response.error.message || "Failed to query clinics table.",
+              response.error.code ? "Error code: " + response.error.code : ""
+            );
+            return;
+          }
+
+          var rows = response.data || [];
+          if (rows.length === 0) {
+            setBoxState(
+              queryBox,
+              "status-ok",
+              "Connected Successfully (0 Rows)",
+              "The clinics table was queried with SELECT, but currently contains 0 visible rows (or RLS filtered them)."
+            );
+          } else {
+            setBoxState(
+              queryBox,
+              "status-ok",
+              "Connected Successfully",
+              "Retrieved " + rows.length + " clinic row(s) from Supabase using SELECT."
+            );
+            renderClinics(rows);
+          }
+        } catch (networkErr) {
+          setBoxState(
+            queryBox,
+            "status-error",
+            "Network or Connection Error",
+            networkErr && networkErr.message
+              ? networkErr.message
+              : "Could not reach Supabase. Verify SUPABASE_URL and your internet connection."
+          );
+        }
+      }
+
+      runButton.addEventListener("click", runSelectTest);
+      document.addEventListener("DOMContentLoaded", runSelectTest);
+    })();
+  </script>
+</body>
+</html>
