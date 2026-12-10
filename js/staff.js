@@ -10,10 +10,13 @@
   const loginMessage = document.getElementById("loginMessage");
   const saveMessage = document.getElementById("saveMessage");
   const pageMessage = document.getElementById("pageMessage");
+
+  const forgotPasswordButton = document.getElementById("forgotPasswordButton");
+  const backToLoginButton = document.getElementById("backToLoginButton");
   const resetPanel = document.getElementById("resetPanel");
-const resetMessage = document.getElementById("resetMessage");
-const resetRequestForm = document.getElementById("resetRequestForm");
-const newPasswordForm = document.getElementById("newPasswordForm");
+  const resetMessage = document.getElementById("resetMessage");
+  const resetRequestForm = document.getElementById("resetRequestForm");
+  const newPasswordForm = document.getElementById("newPasswordForm");
 
   let supabase = null;
   let currentClinic = null;
@@ -21,11 +24,13 @@ const newPasswordForm = document.getElementById("newPasswordForm");
   let isPasswordRecovery = false;
 
   function showMessage(element, message, type) {
+    if (!element) return;
     element.textContent = message;
     element.className = "message " + (type || "");
   }
 
   function setBusy(button, busy, busyText, normalText) {
+    if (!button) return;
     button.disabled = busy;
     button.textContent = busy ? busyText : normalText;
   }
@@ -33,11 +38,27 @@ const newPasswordForm = document.getElementById("newPasswordForm");
   function showLogin() {
     loginPanel.hidden = false;
     dashboardPanel.hidden = true;
+    resetPanel.hidden = true;
   }
 
   function showDashboard() {
     loginPanel.hidden = true;
     dashboardPanel.hidden = false;
+    resetPanel.hidden = true;
+  }
+
+  function showResetRequest() {
+    loginPanel.hidden = true;
+    dashboardPanel.hidden = true;
+    resetPanel.hidden = false;
+
+    resetRequestForm.hidden = false;
+    newPasswordForm.hidden = true;
+
+    resetRequestForm.reset();
+    newPasswordForm.reset();
+
+    showMessage(resetMessage, "", "");
   }
 
   async function loadStaffDashboard(user) {
@@ -79,6 +100,7 @@ const newPasswordForm = document.getElementById("newPasswordForm");
     currentUser = user;
 
     document.getElementById("clinicName").textContent = clinic.name;
+
     document.getElementById("clinicLocality").textContent =
       clinic.locality || "Location not provided";
 
@@ -111,140 +133,47 @@ const newPasswordForm = document.getElementById("newPasswordForm");
     document.getElementById("queueNote").value =
       data.note || "";
   }
-forgotPasswordButton.addEventListener("click", function () {
-  loginPanel.hidden = true;
-  dashboardPanel.hidden = true;
-  resetPanel.hidden = false;
 
-  resetRequestForm.hidden = false;
-  newPasswordForm.hidden = true;
+  // =====================================
+  // FORGOT PASSWORD
+  // =====================================
 
-  resetRequestForm.reset();
-  newPasswordForm.reset();
-
-  showMessage(resetMessage, "", "");
-});
-  loginForm.addEventListener("submit", async function (event) {
-
-// 1. Open forgot-password screen
-document.getElementById("forgotPasswordButton")
-  .addEventListener("click", function () {
-    loginPanel.hidden = true;
-    dashboardPanel.hidden = true;
-    resetPanel.hidden = false;
-    resetRequestForm.hidden = false;
-    newPasswordForm.hidden = true;
-    showMessage(resetMessage, "", "");
+  // Open forgot password screen
+  forgotPasswordButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    showResetRequest();
   });
 
-// 2. Return to login
-document.getElementById("backToLoginButton")
-  .addEventListener("click", function () {
+  // Return to login
+  backToLoginButton.addEventListener("click", function (event) {
+    event.preventDefault();
+
     resetPanel.hidden = true;
     loginPanel.hidden = false;
+
     resetRequestForm.reset();
     newPasswordForm.reset();
+
     showMessage(resetMessage, "", "");
   });
 
-// 3. Send password recovery email
-resetRequestForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  const button = document.getElementById("resetRequestButton");
-  setBusy(button, true, "Sending...", "Send reset link");
-
-  try {
-    const email = document.getElementById("resetEmail").value.trim();
-
-    const redirectTo =
-      window.location.origin + window.location.pathname;
-
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: redirectTo
-    });
-
-    if (error) throw error;
-
-    showMessage(
-      resetMessage,
-      "If the account exists, a recovery email has been requested. Check your inbox.",
-      "success"
-    );
-  } catch (error) {
-    showMessage(resetMessage, error.message, "error");
-  } finally {
-    setBusy(button, false, "Sending...", "Send reset link");
-  }
-});
-
-// 4. Update password after opening recovery link
-newPasswordForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  const button = document.getElementById("newPasswordButton");
-  setBusy(button, true, "Updating...", "Update password");
-
-  try {
-    const password = document.getElementById("newPassword").value;
-
-    const { error } = await supabase.auth.updateUser({
-      password: password
-    });
-
-    if (error) throw error;
-
-    await supabase.auth.signOut();
-
-    newPasswordForm.reset();
-    newPasswordForm.hidden = true;
-    resetRequestForm.hidden = true;
-
-    showMessage(
-      resetMessage,
-      "Password updated successfully. You can now log in.",
-      "success"
-    );
-  } catch (error) {
-    showMessage(resetMessage, error.message, "error");
-  } finally {
-    setBusy(button, false, "Updating...", "Update password");
-  }
-});
-
-      // Open the forgot-password panel
-  document.getElementById("forgotPasswordButton")
-    .addEventListener("click", function () {
-      loginPanel.hidden = true;
-      dashboardPanel.hidden = true;
-      resetPanel.hidden = false;
-      resetRequestForm.hidden = false;
-      newPasswordForm.hidden = true;
-      showMessage(resetMessage, "", "");
-    });
-
-  // Return to the login screen
-  document.getElementById("backToLoginButton")
-    .addEventListener("click", function () {
-      resetPanel.hidden = true;
-      loginPanel.hidden = false;
-      resetRequestForm.reset();
-      newPasswordForm.reset();
-      showMessage(resetMessage, "", "");
-    });
-
-  // Request a password recovery email
+  // Send password recovery email
   resetRequestForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const button = document.getElementById("resetRequestButton");
+    const email = document.getElementById("resetEmail").value.trim();
+
+    if (!email) {
+      showMessage(resetMessage, "Enter your email address.", "error");
+      return;
+    }
+
     setBusy(button, true, "Sending...", "Send reset link");
 
     try {
-      const email = document.getElementById("resetEmail").value.trim();
-
-      const redirectTo = window.location.origin +
-        window.location.pathname;
+      const redirectTo =
+        window.location.origin + window.location.pathname;
 
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: redirectTo
@@ -254,82 +183,126 @@ newPasswordForm.addEventListener("submit", async function (event) {
 
       showMessage(
         resetMessage,
-        "If the account exists, a password recovery email has been requested. Check your inbox.",
+        "If an account exists for this email, a password recovery link has been requested. Check your inbox and spam folder.",
         "success"
       );
+
     } catch (error) {
-      showMessage(resetMessage, error.message, "error");
+      showMessage(
+        resetMessage,
+        error.message || "Unable to request a password reset.",
+        "error"
+      );
+
     } finally {
       setBusy(button, false, "Sending...", "Send reset link");
     }
   });
 
-  // Save the new password after the recovery link is opened
+  // Update password after opening recovery link
   newPasswordForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const button = document.getElementById("newPasswordButton");
+    const password = document.getElementById("newPassword").value;
+
+    if (!password) {
+      showMessage(resetMessage, "Enter your new password.", "error");
+      return;
+    }
+
     setBusy(button, true, "Updating...", "Update password");
 
     try {
-      const password = document.getElementById("newPassword").value;
-
       const { error } = await supabase.auth.updateUser({
         password: password
       });
 
       if (error) throw error;
 
-      await supabase.auth.signOut();
+      const { error: signOutError } = await supabase.auth.signOut();
+
+      if (signOutError) throw signOutError;
+
+      isPasswordRecovery = false;
 
       newPasswordForm.reset();
-      resetRequestForm.hidden = true;
       newPasswordForm.hidden = true;
+      resetRequestForm.hidden = true;
 
       showMessage(
         resetMessage,
-        "Password updated successfully. You can now log in with your new password.",
+        "Password updated successfully. You can now return to login and sign in with your new password.",
         "success"
       );
+
     } catch (error) {
-      showMessage(resetMessage, error.message, "error");
+      showMessage(
+        resetMessage,
+        error.message || "Unable to update the password.",
+        "error"
+      );
+
     } finally {
       setBusy(button, false, "Updating...", "Update password");
     }
   });
+
+  // =====================================
+  // STAFF LOGIN
+  // =====================================
+
+  loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const button = document.getElementById("loginButton");
+
     setBusy(button, true, "Signing in...", "Sign in");
-    showMessage(loginMessage, "Checking your account...", "");
+
+    showMessage(
+      loginMessage,
+      "Checking your account...",
+      ""
+    );
 
     try {
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
 
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
+        email: email,
+        password: password
       });
 
       if (error) throw error;
 
       await loadStaffDashboard(data.user);
+
       showMessage(loginMessage, "", "");
+
     } catch (error) {
       await supabase.auth.signOut();
+
       showLogin();
+
       showMessage(loginMessage, error.message, "error");
+
     } finally {
       setBusy(button, false, "Signing in...", "Sign in");
     }
   });
 
+  // =====================================
+  // QUEUE INFORMATION
+  // =====================================
+
   queueForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const button = document.getElementById("saveButton");
+
     setBusy(button, true, "Saving...", "Save queue update");
+
     showMessage(saveMessage, "Saving your update...", "");
 
     try {
@@ -376,6 +349,7 @@ newPasswordForm.addEventListener("submit", async function (event) {
           .from("clinic_queue_current")
           .update(updateData)
           .eq("clinic_id", currentClinic.id);
+
       } else {
         result = await supabase
           .from("clinic_queue_current")
@@ -392,13 +366,19 @@ newPasswordForm.addEventListener("submit", async function (event) {
 
     } catch (error) {
       showMessage(saveMessage, error.message, "error");
+
     } finally {
       setBusy(button, false, "Saving...", "Save queue update");
     }
   });
 
+  // =====================================
+  // LOGOUT
+  // =====================================
+
   document.getElementById("logoutButton")
     .addEventListener("click", async function () {
+
       const { error } = await supabase.auth.signOut();
 
       if (error) {
@@ -408,11 +388,22 @@ newPasswordForm.addEventListener("submit", async function (event) {
 
       currentClinic = null;
       currentUser = null;
+
       loginForm.reset();
       queueForm.reset();
+
       showLogin();
-      showMessage(loginMessage, "You have logged out.", "success");
+
+      showMessage(
+        loginMessage,
+        "You have logged out.",
+        "success"
+      );
     });
+
+  // =====================================
+  // INITIALIZE SUPABASE
+  // =====================================
 
   async function init() {
     const result = window.SevaMedsSupabase.getClient();
@@ -423,18 +414,22 @@ newPasswordForm.addEventListener("submit", async function (event) {
         result.error?.message || "Supabase connection unavailable.",
         "error"
       );
+
       return;
     }
 
     supabase = result.client;
-        // Detect when Supabase redirects the user back from password recovery
+
+    // Detect password recovery
     supabase.auth.onAuthStateChange(function (event) {
+
       if (event === "PASSWORD_RECOVERY") {
         isPasswordRecovery = true;
 
         loginPanel.hidden = true;
         dashboardPanel.hidden = true;
         resetPanel.hidden = false;
+
         resetRequestForm.hidden = true;
         newPasswordForm.hidden = false;
 
@@ -453,16 +448,24 @@ newPasswordForm.addEventListener("submit", async function (event) {
       if (error) throw error;
 
       if (sessionData.session && !isPasswordRecovery) {
-  await loadStaffDashboard(sessionData.session.user);
-} else if (!isPasswordRecovery) {
-  showLogin();
-}
+
+        await loadStaffDashboard(sessionData.session.user);
+
+      } else if (!isPasswordRecovery) {
+
+        showLogin();
+      }
+
     } catch (error) {
+
       await supabase.auth.signOut();
+
       showLogin();
+
       showMessage(pageMessage, error.message, "error");
     }
   }
 
   init();
+
 })();
