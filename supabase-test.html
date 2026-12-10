@@ -109,7 +109,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- 2. Local Git-Ignored Configuration -->
-  <script src="js/config.local.js" onerror="window.__CONFIG_LOAD_ERROR__ = true;"></script>
+  <script src="js/config.js" onerror="window.__CONFIG_LOAD_ERROR__ = true;"></script>
 
   <!-- 3. Isolated Supabase Client Wrapper -->
   <script src="js/supabaseClient.js"></script>
@@ -202,8 +202,8 @@
           setBoxState(
             configBox,
             "status-warn",
-            "Missing js/config.local.js",
-            "The file js/config.local.js could not be loaded. Copy js/config.example.js to js/config.local.js and add your SUPABASE_URL and public SUPABASE_ANON_KEY."
+            "Missing js/config.js",
+            "The file js/config.js could not be loaded. Copy js/config.example.js to js/config.js and add your SUPABASE_URL and public SUPABASE_ANON_KEY."
           );
           queryBox.style.display = "none";
           return;
