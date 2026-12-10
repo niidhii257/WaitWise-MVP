@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SevaMeds | Clinic Staff</title>
+
+  <link rel="stylesheet" href="css/staff.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/staff.js" defer></script>
+</head>
+
+<body>
+  <header class="staff-header">
+    <a class="brand" href="index.html">Seva<span>Meds</span></a>
+    <span class="header-label">Clinic Staff Portal</span>
+  </header>
+
+  <main class="staff-container">
+
+    <!-- Login -->
+    <section class="panel" id="loginPanel">
+      <div class="eyebrow">STAFF ACCESS</div>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your clinic's waiting queue.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter your password">
+
+        <button type="submit" id="loginButton">Sign in</button>
+      </form>
+
+      <p id="loginMessage" class="message" role="status"></p>
+      <button type="button" id="forgotPasswordButton" class="text-button">
+  Forgot password?
+</button>
+</section>
+
+
+
+<section id="resetPanel" hidden>
+  <h2>Reset your password</h2>
+  <p class="muted">Enter your registered email address.</p>
+
+  <form id="resetRequestForm">
+    <label for="resetEmail">Email address</label>
+    <input type="email" id="resetEmail" required>
+
+    <button type="submit" id="resetRequestButton">
+      Send reset link
+    </button>
+  </form>
+
+  <form id="newPasswordForm" hidden>
+    <label for="newPassword">New password</label>
+    <input
+      type="password"
+      id="newPassword"
+      minlength="8"
+      required
+    >
+
+    <button type="submit" id="newPasswordButton">
+      Update password
+    </button>
+  </form>
+
+  <p id="resetMessage" class="message" role="status"></p>
+
+  <button type="button" id="backToLoginButton" class="text-button">
+    Back to login
+  </button>
+</section>
+
+
+
+    <!-- Dashboard -->
+    <section id="dashboardPanel" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <div class="eyebrow">CLINIC MANAGEMENT</div>
+          <h1>Queue dashboard</h1>
+          <p class="muted">Manage the latest waiting information for patients.</p>
+        </div>
+        <button type="button" id="logoutButton" class="logout-button">
+          Log out
+        </button>
+      </div>
+
+      <div class="clinic-card">
+        <span class="eyebrow">YOUR ASSIGNED CLINIC</span>
+        <h2 id="clinicName">Loading clinic...</h2>
+        <p id="clinicLocality" class="muted"></p>
+      </div>
+
+      <section class="panel">
+        <h2>Update waiting information</h2>
+        <p class="muted">Patients will see the latest information you save.</p>
+
+        <form id="queueForm">
+          <label for="waitMinutes">Estimated waiting time (minutes)</label>
+          <input
+            type="number"
+            id="waitMinutes"
+            min="0"
+            step="1"
+            required
+            placeholder="Example: 20"
+          >
+
+          <label for="queueStatus">Current queue status</label>
+          <select id="queueStatus" required>
+            <option value="open">Open</option>
+            <option value="busy">Busy</option>
+            <option value="closed">Closed</option>
+          </select>
+
+          <label for="queueNote">Update for patients</label>
+          <textarea
+            id="queueNote"
+            rows="4"
+            maxlength="300"
+            placeholder="Example: Queue is moving normally."
+          ></textarea>
+
+          <button type="submit" id="saveButton">Save queue update</button>
+        </form>
+
+        <p id="saveMessage" class="message" role="status"></p>
+      </section>
+
+      <p class="dashboard-footnote">
+        Please keep waiting-time information accurate and update it when conditions change.
+      </p>
+    </section>
+
+    <p id="pageMessage" class="message" role="status"></p>
+
+  </main>
+</body>
+</html>

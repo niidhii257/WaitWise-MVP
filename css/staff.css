@@ -1,0 +1,256 @@
+
+:root {
+  --primary: #087f75;
+  --primary-dark: #06665f;
+  --background: #f4f8f7;
+  --surface: #ffffff;
+  --text: #193431;
+  --muted: #71817e;
+  --border: #e2ebe8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.staff-header {
+  height: 76px;
+  padding: 0 7%;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.staff-container {
+  width: min(720px, 92%);
+  margin: 55px auto;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 30px rgba(25, 52, 49, 0.04);
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+form {
+  margin-top: 25px;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfdfc;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(8, 127, 117, 0.1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+form button {
+  width: 100%;
+  margin-top: 24px;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.logout-button {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.logout-button:hover {
+  background: #edf7f5;
+}
+
+.clinic-card {
+  background: #e7f5f1;
+  border: 1px solid #d2eae3;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.clinic-card h2 {
+  margin-top: 12px;
+}
+
+.message {
+  min-height: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.message.error {
+  color: #bd3434;
+}
+
+.message.success {
+  color: var(--primary-dark);
+}
+
+.dashboard-footnote {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .staff-header {
+    padding: 0 5%;
+  }
+
+  .header-label {
+    font-size: 12px;
+  }
+
+  .staff-container {
+    margin: 28px auto;
+  }
+
+  .panel {
+    padding: 23px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-heading {
+    flex-direction: column;
+  }
+}
+.text-button {
+  display: block;
+  width: auto;
+  margin: 15px auto 0;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.text-button:hover {
+  background: #edf7f5;
+  color: var(--primary-dark);
+  transform: none;
+}
+
+#resetPanel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 8px 30px rgba(25, 52, 49, 0.04);
+}
+
+#resetPanel h2 {
+  margin-top: 0;
+}

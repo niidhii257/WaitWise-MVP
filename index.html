@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WaitWise - Clinic Waiting Times</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
   <!-- Main Responsive Application Container -->
@@ -33,14 +35,10 @@
       <form class="search-form" id="search-form" onsubmit="return false;">
         <label for="search-input" class="visually-hidden" style="display:none;">Search clinics</label>
         <div class="search-input-wrapper">
-          <input 
-            type="text" 
-            id="search-input" 
-            class="search-input" 
-            placeholder="Enter clinic name or location"
-            autocomplete="off"
-          >
-          <button type="button" id="btn-input-clear" class="btn-input-clear" title="Clear search" aria-label="Clear search" style="display: none;">✕</button>
+          <input type="text" id="search-input" class="search-input" placeholder="Enter clinic name or location"
+            autocomplete="off">
+          <button type="button" id="btn-input-clear" class="btn-input-clear" title="Clear search"
+            aria-label="Clear search" style="display: none;">✕</button>
         </div>
         <button type="submit" id="btn-search" class="btn btn-primary">Search</button>
 
@@ -102,7 +100,7 @@
       <div class="waiting-status-box">
         <span class="wait-label">Estimated waiting time</span>
         <div id="details-wait-time" class="wait-large-time">25 min</div>
-        
+
         <div class="row-patients">
           <span>Patients ahead</span>
           <span id="details-patients-count" class="count">6</span>
@@ -110,7 +108,8 @@
 
         <div class="last-updated-row">
           <span id="details-last-updated">Last updated: 10:30 AM</span>
-          <button type="button" class="btn-refresh-pill" id="btn-refresh-details" title="Simulate updating estimate">Refresh</button>
+          <button type="button" class="btn-refresh-pill" id="btn-refresh-details"
+            title="Simulate updating estimate">Refresh</button>
         </div>
       </div>
 
@@ -147,14 +146,16 @@
 
         <div class="last-updated-row">
           <span id="queue-last-updated">Last updated: 10:30 AM</span>
-          <button type="button" class="btn-refresh-pill" id="btn-refresh-queue" title="Simulate updating estimate">Refresh</button>
+          <button type="button" class="btn-refresh-pill" id="btn-refresh-queue"
+            title="Simulate updating estimate">Refresh</button>
         </div>
       </div>
 
       <div class="details-section">
         <h2 class="detail-label" style="font-size: 18px; margin-bottom: 8px;">How to check in</h2>
         <p id="queue-check-in-instructions" class="body-text" style="margin-bottom: 14px;">
-          Go to reception when you arrive. Give your name and show your ID to join the queue, then wait in the seating area until you are called.
+          Go to reception when you arrive. Give your name and show your ID to join the queue, then wait in the seating
+          area until you are called.
         </p>
         <p class="info-note">
           Waiting times are estimates and may change. Viewing this screen does not check you in.
@@ -169,7 +170,13 @@
   </main>
 
   <!-- Load Sample Data and Application Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabaseClient.js"></script>
   <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/clinicData.js"></script>
+<script src="js/app.js"></script>
+
 </body>
+
 </html>
